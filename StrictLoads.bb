@@ -150,7 +150,7 @@ Type Stream
 	Field chn%
 End Type
 
-Function StreamSound_Strict(file$,volume#=1.0,custommode=Mode)
+Function StreamSound_Strict(file$,volume#=1.0,loop=False)
 	If FileType(file$)<>1
 		CreateConsoleMsg("Sound " + Chr(34) + file$ + Chr(34) + " not found.")
 		If ConsoleOpening
@@ -160,7 +160,7 @@ Function StreamSound_Strict(file$,volume#=1.0,custommode=Mode)
 	EndIf
 	
 	Local st.Stream = New Stream
-	st\sfx = FSOUND_Stream_Open(file$,custommode,0)
+	st\sfx = LoadSound(file$)
 	
 	If st\sfx = 0
 		CreateConsoleMsg("Failed to stream Sound (returned 0): " + Chr(34) + file$ + Chr(34))
@@ -170,18 +170,17 @@ Function StreamSound_Strict(file$,volume#=1.0,custommode=Mode)
 		Return 0
 	EndIf
 	
-	st\chn = FSOUND_Stream_Play(FreeChannel,st\sfx)
+	If loop Then LoopSound st\sfx
+	SoundVolume st\sfx, volume
+	st\chn = PlaySound(st\sfx)
 	
-	If st\chn = -1
-		CreateConsoleMsg("Failed to stream Sound (returned -1): " + Chr(34) + file$ + Chr(34))
+	If st\chn = 0
+		CreateConsoleMsg("Failed to stream Sound (returned 0): " + Chr(34) + file$ + Chr(34))
 		If ConsoleOpening
 			ConsoleOpen = True
 		EndIf
-		Return -1
+		Return 0
 	EndIf
-	
-	FSOUND_SetVolume(st\chn,volume*255)
-	FSOUND_SetPaused(st\chn,False)
 	
 	Return Handle(st)
 End Function
@@ -193,14 +192,13 @@ Function StopStream_Strict(streamHandle%)
 		CreateConsoleMsg("Failed to stop stream Sound: Unknown Stream")
 		Return
 	EndIf
-	If st\chn=0 Or st\chn=-1
+	If st\chn=0
 		CreateConsoleMsg("Failed to stop stream Sound: Return value "+st\chn)
 		Return
 	EndIf
 	
-	FSOUND_StopSound(st\chn)
-	FSOUND_Stream_Stop(st\sfx)
-	FSOUND_Stream_Close(st\sfx)
+	StopChannel st\chn
+	FreeSound st\sfx
 	Delete st
 	
 End Function
@@ -217,8 +215,7 @@ Function SetStreamVolume_Strict(streamHandle%,volume#)
 		Return
 	EndIf
 	
-	FSOUND_SetVolume(st\chn,volume*255.0)
-	FSOUND_SetPaused(st\chn,False)
+	ChannelVolume st\chn, volume
 	
 End Function
 
@@ -234,7 +231,7 @@ Function SetStreamPaused_Strict(streamHandle%,paused%)
 		Return
 	EndIf
 	
-	FSOUND_SetPaused(st\chn,paused)
+	If paused Then PauseChannel st\chn Else ResumeChannel st\chn
 	
 End Function
 
@@ -245,12 +242,12 @@ Function IsStreamPlaying_Strict(streamHandle%)
 		CreateConsoleMsg("Failed to find stream Sound: Unknown Stream")
 		Return
 	EndIf
-	If st\chn=0 Or st\chn=-1
+	If st\chn=0
 		CreateConsoleMsg("Failed to find stream Sound: Return value "+st\chn)
 		Return
 	EndIf
 	
-	Return FSOUND_IsPlaying(st\chn)
+	Return ChannelPlaying(st\chn)
 	
 End Function
 
@@ -261,17 +258,12 @@ Function SetStreamPan_Strict(streamHandle%,pan#)
 		CreateConsoleMsg("Failed to find stream Sound: Unknown Stream")
 		Return
 	EndIf
-	If st\chn=0 Or st\chn=-1
+	If st\chn=0
 		CreateConsoleMsg("Failed to find stream Sound: Return value "+st\chn)
 		Return
 	EndIf
 	
-	;-1 = Left = 0
-	;0 = Middle = 127.5 (127)
-	;1 = Right = 255
-	Local fmod_pan% = 0
-	fmod_pan% = Int((255.0/2.0)+((255.0/2.0)*pan#))
-	FSOUND_SetPan(st\chn,fmod_pan%)
+	ChannelPan st\chn, pan
 	
 End Function
 

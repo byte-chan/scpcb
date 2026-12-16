@@ -208,7 +208,7 @@ Function UpdateMainMenu()
 						;FMOD_CloseStream(CurrMusicStream)
 						;FMOD_Close()
 						;FMOD_StopStream(CurrMusicStream)
-						FSOUND_Stream_Stop(CurrMusicStream)
+						StopChannel(CurrMusicStream)
 						;FSOUND_Close()
 						End
 					EndIf
@@ -679,7 +679,7 @@ Function UpdateMainMenu()
 						Case 4
 							TextureFloat# = -0.8
 					End Select
-					TextureLodBias TextureFloat
+					;TextureLodBias TextureFloat
 					If (MouseOn(x+310*MenuScale,y-6*MenuScale,150*MenuScale+14,20) And OnSliderID=0) Or OnSliderID=3
 						DrawOptionsTooltip(tx,ty,tw,th+100*MenuScale,"texquality")
 					EndIf
@@ -1162,7 +1162,6 @@ Function UpdateLauncher()
 	Next
 	
 	BlinkMeterIMG% = LoadImage_Strict("GFX\blinkmeter.jpg")
-	CheckForUpdates()
 	
 	AppTitle "SCP - Containment Breach Launcher"
 	

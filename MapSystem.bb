@@ -32,13 +32,13 @@ Function LoadMaterials(file$)
 				If StrTemp <> "" Then 
 					mat\Bump =  LoadTexture_Strict(StrTemp)
 					
-					TextureBlend mat\Bump, 6
-					TextureBumpEnvMat mat\Bump,0,0,-0.012
-					TextureBumpEnvMat mat\Bump,0,1,-0.012
-					TextureBumpEnvMat mat\Bump,1,0,0.012
-					TextureBumpEnvMat mat\Bump,1,1,0.012
-					TextureBumpEnvOffset mat\Bump,0.5
-					TextureBumpEnvScale mat\Bump,1.0				
+					;TextureBlend mat\Bump, 6
+					;TextureBumpEnvMat mat\Bump,0,0,-0.012
+					;TextureBumpEnvMat mat\Bump,0,1,-0.012
+					;TextureBumpEnvMat mat\Bump,1,0,0.012
+					;TextureBumpEnvMat mat\Bump,1,1,0.012
+					;TextureBumpEnvOffset mat\Bump,0.5
+					;TextureBumpEnvScale mat\Bump,1.0				
 				EndIf
 			EndIf
 			
@@ -301,13 +301,13 @@ Function AddTextureToCache(texture%)
 			Local temp$=GetINIString("Data\materials.ini",tc\name,"bump")
 			If temp<>"" Then
 				tc\Bump=LoadTexture_Strict(temp)
-				TextureBlend tc\Bump,6
-				TextureBumpEnvMat tc\Bump,0,0,-0.012
-				TextureBumpEnvMat tc\Bump,0,1,-0.012
-				TextureBumpEnvMat tc\Bump,1,0,0.012
-				TextureBumpEnvMat tc\Bump,1,1,0.012
-				TextureBumpEnvOffset tc\Bump,0.5
-				TextureBumpEnvScale tc\Bump,1.0
+				;TextureBlend tc\Bump,6
+				;TextureBumpEnvMat tc\Bump,0,0,-0.012
+				;TextureBumpEnvMat tc\Bump,0,1,-0.012
+				;TextureBumpEnvMat tc\Bump,1,0,0.012
+				;TextureBumpEnvMat tc\Bump,1,1,0.012
+				;TextureBumpEnvOffset tc\Bump,0.5
+				;TextureBumpEnvScale tc\Bump,1.0
 			Else
 				tc\Bump=0
 			EndIf
