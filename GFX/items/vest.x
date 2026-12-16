@@ -1323,7 +1323,7 @@ Frame Scene_Root {
      0.000000;0.000000;0.000000;;
 
      TextureFilename {
-      "C:/Users/Lionel/Documents/SCP - Containment Breach v1.3.6/GFX/items/Vest.png";
+      "Vest.png";
      }
     }
    }

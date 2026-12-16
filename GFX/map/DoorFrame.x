@@ -26,7 +26,7 @@ Material material_2
   0.0;0.0;0.0;;
   TextureFilename
     {
-    "door01.jpg";
+    "Door01.jpg";
     }
   }
 Frame World

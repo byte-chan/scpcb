@@ -3100,7 +3100,7 @@ Frame bell {
     0.000000;0.000000;0.000000;;
 
     TextureFilename {
-     "C:/Users/Joonas/Desktop/CONTAINMENT BREACH/Models/gfx/items/513.jpg";
+     "513.jpg";
     }
    }
   }

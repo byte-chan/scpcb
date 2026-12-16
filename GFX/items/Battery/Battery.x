@@ -298,7 +298,7 @@ Frame DXCC_ROOT {
           1.000000;
           0.000000; 0.000000; 0.000000;;
           0.000000; 0.000000; 0.000000;;
-          TextureFilename { "C:/Users/Bonnie/Saved Games/SCP-Containment Beach/SCP - Containment Breach stuff/Battery/Battery 9V.jpg"; }
+          TextureFilename { "Battery 9V.jpg"; }
         }
       }
 
