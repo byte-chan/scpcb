@@ -8457,7 +8457,7 @@ Function InitNewGame()
 	
 	Local rt.RoomTemplates
 	For rt.RoomTemplates = Each RoomTemplates
-		FreeEntity (rt\obj)
+		If rt\obj Then FreeEntity (rt\obj)
 	Next	
 	
 	Local tw.TempWayPoints

@@ -2085,7 +2085,7 @@ Function LoadSavedMaps()
 	Forever 
 	CloseDir Dir
 	
-	Dim SavedMaps(SavedMapsAmount+1)
+	Dim SavedMaps$(SavedMapsAmount+1)
 	Dim SavedMapsAuthor$(SavedMapsAmount+1)
 	
 	i = 0
